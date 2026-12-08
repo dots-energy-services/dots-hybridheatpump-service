@@ -70,7 +70,7 @@ class House:
         LOGGER.info(f"Initial house temperatures: {temperatures}")
         # If heating was required, it should have been be satisfied by the heat pump and we should be at the set point.
         # If not, the temperature in the house will be higher then the set point
-        if required_heat_to_house < heat_to_house:
+        if required_heat_to_house > heat_to_house:
             temperatures[0] = initial_temp_in
         if required_heat_to_house >= 0:
             assert abs(initial_temp_in - temperatures[0]) < 1.0e-3, 'internal temperature should be as provided'
