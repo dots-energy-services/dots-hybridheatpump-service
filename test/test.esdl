@@ -125,7 +125,7 @@
         <port xsi:type="esdl:OutPort" id="fd364cdc-59f0-47f5-8463-905aa70d6184" name="Out" connectedTo="0e763d8e-2194-4dcc-ba74-e4da4561307d"/>
         <geometry xsi:type="esdl:Point" CRS="WGS84" lon="3.3087872444269997" lat="47.992648274305736"/>
       </asset>
-      <asset xsi:type="esdl:Building" name="Home1" assetType="vrijstaande woning_1992_2005" floorArea="153.28" buildingYear="1964" surfaceArea="89" numberOfFloors="2" originalIdInSource="1_1" id="0d384bf8-0fd2-469b-8cf6-fc05f22e098f">
+      <asset xsi:type="esdl:Building" name="Home1" assetType="vrijstaande woning_1992_2005" surfaceArea="153.28" buildingYear="1964" floorArea="89" numberOfFloors="2" originalIdInSource="1_1" id="0d384bf8-0fd2-469b-8cf6-fc05f22e098f">
         <geometry xsi:type="esdl:Point" lon="-8.52563926145606" CRS="WGS84" lat="32.97698908787323"/>
         <asset xsi:type="esdl:EConnection" owner="aggregator_1" capacity="5000.0" name="ConnectionHome1" originalIdInSource="1_1" id="5c19dcff-b004-4644-99b9-f42d15a34f3a" description="fixed_contract">
           <port xsi:type="esdl:InPort" id="14240bd0-07eb-44a2-97ca-0088d8b4fa92" name="In" connectedTo="7134c518-3333-4dd5-9e75-318789a36f6f"/>
@@ -170,7 +170,7 @@
           <point xsi:type="esdl:Point" CRS="WGS84" lon="0.9972905224013564" lat="40.33209278910092"/>
         </geometry>
       </asset>
-      <asset xsi:type="esdl:Building" name="Home2" assetType="vrijstaande woning_1992_2005" originalIdInSource="2_1" id="f28d7be1-1f30-4529-88e1-2465d6a2bd1b" floorArea="178.6" buildingYear="1998" surfaceArea="102" numberOfFloors="3">
+      <asset xsi:type="esdl:Building" name="Home2" assetType="vrijstaande woning_1992_2005" originalIdInSource="2_1" id="f28d7be1-1f30-4529-88e1-2465d6a2bd1b" surfaceArea="178.6" buildingYear="1998" floorArea="102" numberOfFloors="3">
         <geometry xsi:type="esdl:Point" lon="-8.544905094617002" CRS="WGS84" lat="32.96486700379329"/>
         <asset xsi:type="esdl:EConnection" owner="aggregator_2" surfaceArea="89" name="ConnectionHome2" originalIdInSource="2_1" id="1412f71f-a9d2-4c66-a834-385cf91c3767" description="fixed_contract">
           <port xsi:type="esdl:InPort" id="b5ff6f01-1271-493b-8be6-58c1aee30cb5" name="In" connectedTo="64209653-cfe0-449d-ad11-7872c8db3a29"/>
