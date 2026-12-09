@@ -155,6 +155,7 @@ class CalculationServiceHybridHeatPump(HelicsSimulationExecutor):
                             buffer_capacitance = (buffer_volume * density_water_kg_per_m3 * specific_heat_water_J_per_kg_per_K)
                             self.hhp_description_dicts[esdl_id]['buffer_temp_min'] = celsius_to_kelvin(asset.minStorageTemperature)
                             self.hhp_description_dicts[esdl_id]['buffer_temp_max'] = celsius_to_kelvin(asset.maxStorageTemperature)
+                            self.hhp_description_dicts[esdl_id]['buffer_temp_set'] = (celsius_to_kelvin(asset.minStorageTemperature) + celsius_to_kelvin(asset.maxStorageTemperature)) / 2
                             heating_demand = next(
                                 connected_to.eContainer()
                                 for port in asset.port
@@ -215,7 +216,7 @@ class CalculationServiceHybridHeatPump(HelicsSimulationExecutor):
 
             hhp_description_dict = self.hhp_description_dicts[esdl_id]
 
-            heat_buffer.set_initial_temperature(hhp_description_dict['buffer_temp_max'])
+            heat_buffer.set_initial_temperature(hhp_description_dict['buffer_temp_set'])
             house.set_initial_temperatures(hhp_description_dict['house_temp_min'],
                                            self.hhp_esdl_thermalpower[esdl_id],
                                            current_air_temperature,
