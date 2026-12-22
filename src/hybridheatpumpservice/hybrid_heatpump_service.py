@@ -296,12 +296,10 @@ class CalculationServiceHybridHeatPump(HelicsSimulationExecutor):
 
         # Raise errors if the values are still not within boundaries
         if (heat_buffer_temperature < lower_bound_buffer) or (heat_buffer_temperature > upper_bound_buffer):
-            raise ValueError(
+            LOGGER.warning(
                 f"Hybrid Heat pump {esdl_id} is charged over/under its buffer capacity")
         if house_temperatures[0] < lower_bound_house:
-            LOGGER.info(
-                f"Hybrid Heat pump {esdl_id} is charged over/under its house capacity")
-            raise ValueError(
+            LOGGER.warning(
                 f"Hybrid Heat pump {esdl_id} is charged over/under its house capacity")
 
         # Save as state
