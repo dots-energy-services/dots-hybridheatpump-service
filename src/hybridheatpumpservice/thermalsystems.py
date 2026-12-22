@@ -62,7 +62,8 @@ class House:
         required_heat_to_house = x[0]
         LOGGER.info(f"Required heat to house: {required_heat_to_house}")
         LOGGER.info(f"Nominal heat: {nominal_heat}")
-        heat_to_house = np.clip(required_heat_to_house, 0, nominal_heat)
+        # heat_to_house = np.clip(required_heat_to_house, 0, nominal_heat)
+        heat_to_house = required_heat_to_house
         temperatures = np.linalg.solve(self.K, np.matmul(self.K_amb, ambient_temperatures) +
                                        solar_vector + np.array([heat_to_house, 0]))
         print(f"Temperatures: {temperatures}")
@@ -70,8 +71,13 @@ class House:
         LOGGER.info(f"Initial house temperatures: {temperatures}")
         # If heating was required, it should have been be satisfied by the heat pump and we should be at the set point.
         # If not, the temperature in the house will be higher then the set point
+        # if required_heat_to_house > heat_to_house:
+        #     temperatures[0] = initial_temp_in
         if required_heat_to_house >= 0:
             assert abs(initial_temp_in - temperatures[0]) < 1.0e-3, 'internal temperature should be as provided'
+        LOGGER.info(f"Target house temperature: {initial_temp_in}")
+        LOGGER.info(f"Initial house temperatures: {temperatures}")
+        print(f"Temperatures: {temperatures}")
         self.temperatures = temperatures
 
     def get_temperatures(self):
